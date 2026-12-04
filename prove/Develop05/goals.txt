@@ -1,0 +1,3 @@
+150
+SimpleGoal|sleep|sleep 8 hours|100|True
+SimpleGoal|eat |eat 3 meals a day|50|True
