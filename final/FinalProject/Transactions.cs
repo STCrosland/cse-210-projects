@@ -1,4 +1,3 @@
-
 namespace ThePurchaseCalculator;
 
 public abstract class Transaction
@@ -13,21 +12,30 @@ public abstract class Transaction
     public string Category => _category;
     public string Description => _description;
 
-    protected Transaction(
-        decimal amount,
-        string category,
-        string description)
+    protected Transaction(decimal amount, string category, string description, DateTime? date = null)
     {
         if (amount <= 0)
         {
-            throw new ArgumentException(
-                "Amount must be greater than zero.");
+            throw new ArgumentException("Amount must be greater than zero.");
         }
 
-        _date = DateTime.Now;
+        _date = date ?? DateTime.Today;
         _amount = amount;
         _category = category;
         _description = description;
+    }
+
+    protected void UpdateDetails(decimal amount, string category, string description, DateTime date)
+    {
+        if (amount <= 0)
+        {
+            throw new ArgumentException("Amount must be greater than zero.");
+        }
+
+        _amount = amount;
+        _category = category;
+        _description = description;
+        _date = date;
     }
 
     public abstract decimal GetSignedAmount();
@@ -36,7 +44,6 @@ public abstract class Transaction
 
     public virtual string GetDetails()
     {
-        return $"{Date:d} | {GetTransactionType()} | " +
-               $"{Category} | {Description} | {Amount:C}";
+        return $"{Date:MM/dd/yyyy} | {GetTransactionType()} | {Category} | {Description} | {Amount:C}";
     }
 }

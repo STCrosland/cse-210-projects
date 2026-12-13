@@ -1,4 +1,3 @@
-
 namespace ThePurchaseCalculator;
 
 public class Category
@@ -10,6 +9,12 @@ public class Category
     public string Type => _type;
 
     public Category(string name, string type)
+    {
+        _name = name;
+        _type = type;
+    }
+
+    public void UpdateCategory(string name, string type)
     {
         _name = name;
         _type = type;

@@ -1,4 +1,3 @@
-
 namespace ThePurchaseCalculator;
 
 public class Account
@@ -11,6 +10,22 @@ public class Account
 
     public Account(string ownerName, decimal startingBalance)
     {
+        if (startingBalance < 0)
+        {
+            throw new ArgumentException("Starting balance cannot be negative.");
+        }
+
+        _ownerName = ownerName;
+        _startingBalance = startingBalance;
+    }
+
+    public void UpdateAccount(string ownerName, decimal startingBalance)
+    {
+        if (startingBalance < 0)
+        {
+            throw new ArgumentException("Starting balance cannot be negative.");
+        }
+
         _ownerName = ownerName;
         _startingBalance = startingBalance;
     }

@@ -11,19 +11,42 @@ public class SavingsGoal
     public decimal TargetAmount => _targetAmount;
     public decimal SavedAmount => _savedAmount;
 
-    public SavingsGoal(string name, decimal targetAmount)
+    public SavingsGoal(string name, decimal targetAmount, decimal savedAmount = 0)
     {
+        if (targetAmount <= 0)
+        {
+            throw new ArgumentException("Target amount must be greater than zero.");
+        }
+
+        if (savedAmount < 0)
+        {
+            throw new ArgumentException("Saved amount cannot be negative.");
+        }
+
         _name = name;
         _targetAmount = targetAmount;
-        _savedAmount = 0;
+        _savedAmount = savedAmount;
     }
 
     public void AddSavings(decimal amount)
     {
-        if (amount > 0)
+        if (amount <= 0)
         {
-            _savedAmount += amount;
+            throw new ArgumentException("Savings amount must be greater than zero.");
         }
+
+        _savedAmount += amount;
+    }
+
+    public void UpdateGoal(string name, decimal targetAmount)
+    {
+        if (targetAmount <= 0)
+        {
+            throw new ArgumentException("Target amount must be greater than zero.");
+        }
+
+        _name = name;
+        _targetAmount = targetAmount;
     }
 
     public decimal GetRemainingAmount()
@@ -33,11 +56,6 @@ public class SavingsGoal
 
     public decimal GetProgressPercentage()
     {
-        if (TargetAmount <= 0)
-        {
-            return 0;
-        }
-
         return Math.Min(100, SavedAmount / TargetAmount * 100);
     }
 }

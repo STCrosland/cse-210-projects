@@ -3,323 +3,294 @@ namespace ThePurchaseCalculator;
 
 public class Program
 {
+    private static FinanceManager _financeManager;
+
     public static void Main(string[] args)
     {
-        Console.WriteLine("==============================");
-        Console.WriteLine("   THE PURCHASE CALCULATOR");
-        Console.WriteLine("==============================");
-
-        Console.Write("Enter your name: ");
-        string name = ReadRequiredText();
-
-        decimal startingBalance = ReadDecimal(
-            "Enter your starting balance: ",
-            true);
-
-        Account account = new Account(name, startingBalance);
-
-        FinanceManager manager = new FinanceManager(account);
+        _financeManager = new FinanceManager(new Account("User", 0));
 
         bool running = true;
 
         while (running)
         {
-            Console.WriteLine("\n========== MAIN MENU ==========");
-            Console.WriteLine("1. View Financial Summary");
-            Console.WriteLine("2. Add Income");
-            Console.WriteLine("3. Add Expense");
-            Console.WriteLine("4. View Transaction History");
-            Console.WriteLine("5. Create Budget");
-            Console.WriteLine("6. View Budgets");
-            Console.WriteLine("7. Create Savings Goal");
-            Console.WriteLine("8. Add Savings");
-            Console.WriteLine("9. View Savings Goals");
-            Console.WriteLine("10. View Categories");
-            Console.WriteLine("11. Add Expense Category");
-            Console.WriteLine("0. Exit");
-            Console.WriteLine("===============================");
+            DisplayMenu();
 
-            int choice = ReadInt("Choose an option: ");
+            Console.Write("Select an option: ");
+            string choice = Console.ReadLine() ?? "";
 
             switch (choice)
             {
-                case 1:
-                    manager.DisplaySummary();
+                case "1":
+                    _financeManager.DisplayFinancialSummary();
                     break;
-
-                case 2:
-                    AddIncome(manager);
+                case "2":
+                    AddIncome();
                     break;
-
-                case 3:
-                    AddExpense(manager);
+                case "3":
+                    AddExpense();
                     break;
-
-                case 4:
-                    manager.DisplayTransactions();
+                case "4":
+                    _financeManager.DisplayTransactions();
                     break;
-
-                case 5:
-                    CreateBudget(manager);
+                case "5":
+                    CreateBudget();
                     break;
-
-                case 6:
-                    manager.DisplayBudgets();
+                case "6":
+                    _financeManager.DisplayBudgets();
                     break;
-
-                case 7:
-                    CreateSavingsGoal(manager);
+                case "7":
+                    CreateSavingsGoal();
                     break;
-
-                case 8:
-                    AddSavings(manager);
+                case "8":
+                    AddSavings();
                     break;
-
-                case 9:
-                    manager.DisplaySavingsGoals();
+                case "9":
+                    _financeManager.DisplaySavingsGoals();
                     break;
-
-                case 10:
-                    manager.DisplayCategories();
+                case "10":
+                    _financeManager.DisplayCategories();
                     break;
-
-                case 11:
-                    AddCategory(manager);
+                case "11":
+                    AddCategory();
                     break;
-
-                case 0:
+                case "12":
+                    DeleteTransaction();
+                    break;
+                case "13":
+                    _financeManager.DisplayMonthlyReport();
+                    break;
+                case "14":
+                    UpdateAccount();
+                    break;
+                case "0":
+                    _financeManager.SaveData();
                     running = false;
-                    Console.WriteLine(
-                        "Thank you for using The Purchase Calculator!");
+                    Console.WriteLine("Your financial information has been saved. Goodbye!");
                     break;
-
                 default:
-                    Console.WriteLine(
-                        "Invalid option. Please try again.");
+                    Console.WriteLine("Invalid selection. Please try again.");
                     break;
+            }
+
+            if (running)
+            {
+                Console.WriteLine("\nPress Enter to continue.");
+                Console.ReadLine();
             }
         }
     }
 
-    private static void AddIncome(FinanceManager manager)
+    private static void DisplayMenu()
     {
-        Console.WriteLine("\n===== ADD INCOME =====");
+        Console.Clear();
 
-        decimal amount = ReadDecimal("Enter income amount: ");
+        Console.WriteLine("==================================");
+        Console.WriteLine("       THE PURCHASE CALCULATOR");
+        Console.WriteLine("==================================");
+        Console.WriteLine("1. View Financial Summary");
+        Console.WriteLine("2. Add Income");
+        Console.WriteLine("3. Add Expense");
+        Console.WriteLine("4. View Transaction History");
+        Console.WriteLine("5. Create Budget");
+        Console.WriteLine("6. View Budgets");
+        Console.WriteLine("7. Create Savings Goal");
+        Console.WriteLine("8. Add Savings");
+        Console.WriteLine("9. View Savings Goals");
+        Console.WriteLine("10. View Categories");
+        Console.WriteLine("11. Add Expense Category");
+        Console.WriteLine("12. Delete Transaction");
+        Console.WriteLine("13. View Monthly Report");
+        Console.WriteLine("14. Update Account");
+        Console.WriteLine("0. Save and Exit");
+        Console.WriteLine("==================================");
+    }
+
+    private static void AddIncome()
+    {
+        Console.WriteLine("\n========== ADD INCOME ==========");
+
+        decimal amount = GetDecimal("Enter income amount: ");
 
         Console.Write("Enter income source: ");
-        string source = ReadRequiredText();
+        string source = Console.ReadLine() ?? "";
 
         Console.Write("Enter description: ");
-        string description = ReadRequiredText();
+        string description = Console.ReadLine() ?? "";
 
-        Income income = new Income(amount, source, description);
-
-        manager.AddTransaction(income);
+        _financeManager.AddTransaction(new Income(amount, source, description));
 
         Console.WriteLine("Income successfully added.");
     }
 
-    private static void AddExpense(FinanceManager manager)
+    private static void AddExpense()
     {
-        Console.WriteLine("\n===== ADD EXPENSE =====");
+        Console.WriteLine("\n========== ADD EXPENSE ==========");
 
-        manager.DisplayCategories();
+        _financeManager.DisplayCategories();
 
         Console.Write("Enter expense category: ");
-        string category = ReadRequiredText();
+        string category = Console.ReadLine() ?? "";
 
-        bool categoryExists = manager.Categories.Any(
-            item => item.Name.Equals(
-                category,
-                StringComparison.OrdinalIgnoreCase));
-
-        if (!categoryExists)
-        {
-            Console.WriteLine("That category does not exist.");
-            return;
-        }
-
-        decimal amount = ReadDecimal("Enter expense amount: ");
+        decimal amount = GetDecimal("Enter expense amount: ");
 
         Console.Write("Enter description: ");
-        string description = ReadRequiredText();
+        string description = Console.ReadLine() ?? "";
 
-        Expense expense = new Expense(
-            amount,
-            category,
-            description);
-
-        manager.AddTransaction(expense);
+        _financeManager.AddTransaction(new Expense(amount, category, description));
 
         Console.WriteLine("Expense successfully added.");
     }
 
-    private static void CreateBudget(FinanceManager manager)
+    private static void CreateBudget()
     {
-        Console.WriteLine("\n===== CREATE BUDGET =====");
+        Console.WriteLine("\n========== CREATE BUDGET ==========");
 
-        manager.DisplayCategories();
+        _financeManager.DisplayCategories();
 
-        Console.Write("Enter category for the budget: ");
-        string category = ReadRequiredText();
+        Console.Write("Enter budget category: ");
+        string category = Console.ReadLine() ?? "";
 
-        bool categoryExists = manager.Categories.Any(
-            item => item.Name.Equals(
-                category,
-                StringComparison.OrdinalIgnoreCase));
+        decimal limit = GetDecimal("Enter monthly budget limit: ");
 
-        if (!categoryExists)
-        {
-            Console.WriteLine("That category does not exist.");
-            return;
-        }
+        _financeManager.AddBudget(category, limit);
 
-        decimal limit = ReadDecimal(
-            "Enter monthly budget limit: ");
-
-        Budget budget = new Budget(category, limit);
-
-        manager.AddBudget(budget);
-
-        Console.WriteLine("Budget successfully created.");
+        Console.WriteLine("Budget successfully saved.");
     }
 
-    private static void CreateSavingsGoal(FinanceManager manager)
+    private static void CreateSavingsGoal()
     {
-        Console.WriteLine("\n===== CREATE SAVINGS GOAL =====");
+        Console.WriteLine("\n========== CREATE SAVINGS GOAL ==========");
 
         Console.Write("Enter savings goal name: ");
-        string name = ReadRequiredText();
+        string name = Console.ReadLine() ?? "";
 
-        decimal target = ReadDecimal("Enter target amount: ");
+        decimal target = GetDecimal("Enter target amount: ");
 
-        SavingsGoal goal = new SavingsGoal(name, target);
-
-        manager.AddSavingsGoal(goal);
+        _financeManager.AddSavingsGoal(name, target);
 
         Console.WriteLine("Savings goal successfully created.");
     }
 
-    private static void AddSavings(FinanceManager manager)
+    private static void AddSavings()
     {
-        Console.WriteLine("\n===== ADD SAVINGS =====");
+        Console.WriteLine("\n========== ADD SAVINGS ==========");
 
-        if (manager.SavingsGoals.Count == 0)
+        _financeManager.DisplaySavingsGoals();
+
+        if (_financeManager.SavingsGoals.Count == 0)
         {
-            Console.WriteLine(
-                "You need to create a savings goal first.");
             return;
         }
 
-        for (int i = 0; i < manager.SavingsGoals.Count; i++)
-        {
-            Console.WriteLine(
-                $"{i + 1}. {manager.SavingsGoals[i].Name}");
-        }
+        int index = GetInteger("Enter the number of the savings goal: ") - 1;
 
-        int choice = ReadInt("Choose a savings goal: ");
-
-        if (choice < 1 || choice > manager.SavingsGoals.Count)
+        if (index < 0 || index >= _financeManager.SavingsGoals.Count)
         {
-            Console.WriteLine("Invalid savings goal.");
+            Console.WriteLine("Invalid savings goal selection.");
             return;
         }
 
-        decimal amount = ReadDecimal("Enter amount to add: ");
+        decimal amount = GetDecimal("Enter amount to add: ");
 
-        SavingsGoal selectedGoal =
-            manager.SavingsGoals[choice - 1];
-
-        selectedGoal.AddSavings(amount);
-
-        Console.WriteLine("Savings successfully added.");
+        _financeManager.AddSavings(index, amount);
     }
 
-    private static void AddCategory(FinanceManager manager)
+    private static void AddCategory()
     {
-        Console.WriteLine("\n===== ADD EXPENSE CATEGORY =====");
+        Console.WriteLine("\n========== ADD CATEGORY ==========");
 
-        Console.Write("Enter new category name: ");
-        string name = ReadRequiredText();
+        Console.Write("Enter the new category name: ");
+        string name = Console.ReadLine() ?? "";
 
-        bool categoryExists = manager.Categories.Any(
-            item => item.Name.Equals(
-                name,
-                StringComparison.OrdinalIgnoreCase));
-
-        if (categoryExists)
+        if (string.IsNullOrWhiteSpace(name))
         {
-            Console.WriteLine("That category already exists.");
+            Console.WriteLine("Category name cannot be empty.");
             return;
         }
 
-        Category category = new Category(name, "Expense");
-
-        manager.AddCategory(category);
-
-        Console.WriteLine("Category successfully added.");
+        _financeManager.AddCategory(name);
     }
 
-    private static string ReadRequiredText()
+    private static void DeleteTransaction()
     {
-        while (true)
+        Console.WriteLine("\n========== DELETE TRANSACTION ==========");
+
+        _financeManager.DisplayTransactions();
+
+        if (_financeManager.Transactions.Count == 0)
         {
-            string input = Console.ReadLine() ?? "";
-
-            if (!string.IsNullOrWhiteSpace(input))
-            {
-                return input.Trim();
-            }
-
-            Console.Write("Please enter a value: ");
+            return;
         }
+
+        int index = GetInteger("Enter the transaction number to delete: ") - 1;
+
+        if (index < 0 || index >= _financeManager.Transactions.Count)
+        {
+            Console.WriteLine("Invalid transaction selection.");
+            return;
+        }
+
+        _financeManager.DeleteTransaction(index);
+
+        Console.WriteLine("Transaction successfully deleted.");
     }
 
-    private static decimal ReadDecimal(
-        string prompt,
-        bool allowZero = false)
+    private static void UpdateAccount()
     {
-        while (true)
+        Console.WriteLine("\n========== UPDATE ACCOUNT ==========");
+
+        Console.Write($"Enter account owner's name ({_financeManager.Account.OwnerName}): ");
+        string name = Console.ReadLine() ?? "";
+
+        if (string.IsNullOrWhiteSpace(name))
         {
-            Console.Write(prompt);
-
-            if (decimal.TryParse(
-                Console.ReadLine(),
-                out decimal value))
-            {
-                if (allowZero && value >= 0)
-                {
-                    return value;
-                }
-
-                if (!allowZero && value > 0)
-                {
-                    return value;
-                }
-            }
-
-            Console.WriteLine(
-                allowZero
-                    ? "Enter a valid amount of zero or more."
-                    : "Enter an amount greater than zero.");
+            name = _financeManager.Account.OwnerName;
         }
+
+        Console.Write($"Enter starting balance ({_financeManager.Account.StartingBalance:C}): ");
+        string balanceInput = Console.ReadLine() ?? "";
+
+        decimal balance = _financeManager.Account.StartingBalance;
+
+        if (!string.IsNullOrWhiteSpace(balanceInput) &&
+            (!decimal.TryParse(balanceInput, out balance) || balance < 0))
+        {
+            Console.WriteLine("Please enter a valid nonnegative balance.");
+            return;
+        }
+
+        _financeManager.UpdateAccount(name, balance);
+
+        Console.WriteLine("Account successfully updated.");
     }
 
-    private static int ReadInt(string prompt)
+    private static decimal GetDecimal(string prompt)
     {
         while (true)
         {
             Console.Write(prompt);
 
-            if (int.TryParse(
-                Console.ReadLine(),
-                out int value))
+            if (decimal.TryParse(Console.ReadLine(), out decimal value) && value > 0)
             {
                 return value;
             }
 
-            Console.WriteLine("Please enter a valid number.");
+            Console.WriteLine("Please enter an amount greater than zero.");
+        }
+    }
+
+    private static int GetInteger(string prompt)
+    {
+        while (true)
+        {
+            Console.Write(prompt);
+
+            if (int.TryParse(Console.ReadLine(), out int value))
+            {
+                return value;
+            }
+
+            Console.WriteLine("Please enter a valid whole number.");
         }
     }
 }

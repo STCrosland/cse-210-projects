@@ -1,4 +1,3 @@
-
 namespace ThePurchaseCalculator;
 
 public class Income : Transaction
@@ -7,11 +6,8 @@ public class Income : Transaction
 
     public string Source => _source;
 
-    public Income(
-        decimal amount,
-        string source,
-        string description)
-        : base(amount, "Income", description)
+    public Income(decimal amount, string source, string description, DateTime? date = null)
+        : base(amount, "Income", description, date)
     {
         _source = source;
     }
@@ -26,8 +22,14 @@ public class Income : Transaction
         return "Income";
     }
 
+    public void UpdateIncome(decimal amount, string source, string description, DateTime date)
+    {
+        UpdateDetails(amount, "Income", description, date);
+        _source = source;
+    }
+
     public override string GetDetails()
     {
-        return base.GetDetails() + $" | Source: {Source}";
+        return $"{Date:MM/dd/yyyy} | Income | {Source} | {Description} | {Amount:C}";
     }
 }

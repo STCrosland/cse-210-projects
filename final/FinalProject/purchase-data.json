@@ -1,0 +1,127 @@
+{
+  "OwnerName": "Spencer",
+  "StartingBalance": 800,
+  "Categories": [
+    {
+      "Name": "Housing",
+      "Type": "Expense"
+    },
+    {
+      "Name": "Food",
+      "Type": "Expense"
+    },
+    {
+      "Name": "Transportation",
+      "Type": "Expense"
+    },
+    {
+      "Name": "Utilities",
+      "Type": "Expense"
+    },
+    {
+      "Name": "Entertainment",
+      "Type": "Expense"
+    },
+    {
+      "Name": "Shopping",
+      "Type": "Expense"
+    },
+    {
+      "Name": "Healthcare",
+      "Type": "Expense"
+    },
+    {
+      "Name": "Education",
+      "Type": "Expense"
+    },
+    {
+      "Name": "Other",
+      "Type": "Expense"
+    },
+    {
+      "Name": "savings",
+      "Type": "Expense"
+    }
+  ],
+  "Transactions": [
+    {
+      "Type": "Expense",
+      "Date": "2026-12-13T00:00:00-07:00",
+      "Amount": 900,
+      "Category": "housing",
+      "Description": "rent",
+      "Source": ""
+    },
+    {
+      "Type": "Expense",
+      "Date": "2026-12-13T00:00:00-07:00",
+      "Amount": 60,
+      "Category": "utilites",
+      "Description": "gas and electric",
+      "Source": ""
+    },
+    {
+      "Type": "Income",
+      "Date": "2026-12-13T00:00:00-07:00",
+      "Amount": 1000,
+      "Category": "Income",
+      "Description": "paycheck form work",
+      "Source": "job"
+    },
+    {
+      "Type": "Expense",
+      "Date": "2026-12-13T00:00:00-07:00",
+      "Amount": 600,
+      "Category": "education",
+      "Description": "books and parking pass for winter semester",
+      "Source": ""
+    },
+    {
+      "Type": "Expense",
+      "Date": "2026-12-13T00:00:00-07:00",
+      "Amount": 200,
+      "Category": "other",
+      "Description": "saving for crusie",
+      "Source": ""
+    },
+    {
+      "Type": "Expense",
+      "Date": "2026-12-13T00:00:00-07:00",
+      "Amount": 40,
+      "Category": "savings",
+      "Description": "for gifts goal",
+      "Source": ""
+    }
+  ],
+  "Budgets": [
+    {
+      "Category": "housing",
+      "MonthlyLimit": 900
+    },
+    {
+      "Category": "utilities",
+      "MonthlyLimit": 70
+    },
+    {
+      "Category": "food",
+      "MonthlyLimit": 200
+    }
+  ],
+  "SavingsGoals": [
+    {
+      "Name": "6000",
+      "TargetAmount": 6000,
+      "SavedAmount": 0
+    },
+    {
+      "Name": "europ",
+      "TargetAmount": 6000,
+      "SavedAmount": 200
+    },
+    {
+      "Name": "gifts for trip",
+      "TargetAmount": 1000,
+      "SavedAmount": 40
+    }
+  ]
+}
